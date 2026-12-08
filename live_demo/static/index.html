@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«Говорун» — интерактивная демонстрация RCA</title>
+<link rel="stylesheet" href="static/style.css">
+<style>
+  .pick { max-width: 760px; margin: 8vh auto; padding: 0 20px; }
+  .pick h1 { font-size: 26px; margin: 0 0 6px; }
+  .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .roles a { text-decoration: none; color: var(--text); }
+  .roles .card { height: 100%; padding: 22px; transition: border-color .15s; }
+  .roles .card:hover { border-color: var(--muted); }
+  .roles .big { font-size: 20px; font-weight: 700; margin: 10px 0 6px; }
+</style>
+</head>
+<body>
+<div class="pick">
+  <h1>«Говорун» — интерактивная демонстрация RCA</h1>
+  <p class="muted">Один ноутбук ломает компоненты кластера, второй — как инженер — видит тревогу и первопричины от GNN.
+    Основной экран инженера — дашборд Grafana; эти страницы — консоль оператора и резервный экран.</p>
+  <div class="roles">
+    <a href="operator"><div class="card"><span class="role-tag role-op">НОУТБУК 1</span><div class="big">Оператор</div><div class="muted">Стойка → узел → компонент → поломка</div></div></a>
+    <a href="engineer"><div class="card"><span class="role-tag role-eng">НОУТБУК 2</span><div class="big">Инженер (резерв)</div><div class="muted">Если Grafana недоступна</div></div></a>
+  </div>
+</div>
+</body>
+</html>

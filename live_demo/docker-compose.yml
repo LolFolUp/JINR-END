@@ -1,0 +1,61 @@
+# «Говорун» live demo: simulator + Grafana behind one nginx origin.
+#
+#   docker compose -f live_demo/docker-compose.yml up -d --build
+#
+# Then from any laptop in the same network:  http://<server>:3000
+#   Оператор: http://<server>:3000/d/govorun-operator?kiosk
+#   Инженер:  http://<server>:3000/d/govorun-engineer
+name: govorun-live
+
+services:
+  sim:
+    build:
+      context: ..
+      dockerfile: live_demo/Dockerfile
+    image: govorun-live-sim:latest
+    environment:
+      - LIVE_DEMO_LLM=${LIVE_DEMO_LLM:-0}
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment:
+      # Infinity 4.x needs Grafana >= 11.6; 3.7.1 is the last release for 11.3
+      - GF_INSTALL_PLUGINS=yesoreyeram-infinity-datasource 3.7.1
+      # layered (spine -> leaf -> host) layout for the topology node graph
+      - GF_FEATURE_TOGGLES_ENABLE=nodeGraphDotLayout
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-govorun}
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
+      - GF_PANELS_DISABLE_SANITIZE_HTML=true
+      - GF_DASHBOARDS_MIN_REFRESH_INTERVAL=1s
+      - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/var/lib/grafana/dashboards/govorun/govorun_home.json
+      - GF_USERS_DEFAULT_THEME=dark
+      - GF_ANALYTICS_REPORTING_ENABLED=false
+      - GF_ANALYTICS_CHECK_FOR_UPDATES=false
+      - GF_NEWS_NEWS_FEED_ENABLED=false
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards/govorun:ro
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    environment:
+      - SIM_UPSTREAM=${SIM_UPSTREAM:-sim:8000}
+      - GRAFANA_UPSTREAM=${GRAFANA_UPSTREAM:-grafana:3000}
+    ports:
+      - "${PUBLIC_PORT:-3000}:80"
+    volumes:
+      - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+    depends_on:
+      sim:
+        condition: service_healthy
+      grafana:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  grafana_data:

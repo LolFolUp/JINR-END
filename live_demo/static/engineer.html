@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«Говорун» — мониторинг и RCA (резервный экран)</title>
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<header class="top">
+  <span class="role-tag role-eng">ИНЖЕНЕР</span>
+  <div>
+    <div class="title">«Говорун» — центр мониторинга</div>
+    <div class="sub">Резервный экран. Основной — дашборд Grafana «Говорун — инженер»</div>
+  </div>
+  <div class="spacer"></div>
+  <button class="btn" id="soundBtn">🔕 Звук выкл.</button>
+  <div class="conn" id="conn"><span class="dot"></span><span class="lbl">подключение…</span></div>
+</header>
+
+<div class="layout">
+  <div class="main">
+    <div class="banner ok" id="banner">
+      <span class="icon"></span>
+      <div><div class="big" id="bTitle">Все системы в норме</div><div class="muted small" id="bSub"></div></div>
+      <div class="meta"><div class="timer" id="bTimer"></div><div id="bMeta"></div></div>
+    </div>
+    <div id="map"></div>
+    <div class="legend"><span>Оценка GNN при инциденте (макс. по подсистемам узла):</span><span>0</span><span class="ramp"></span><span>1</span><span style="margin-left:16px">Клик по узлу — компоненты и ремонт</span></div>
+  </div>
+  <aside class="side">
+    <div class="card"><h2>Первопричины (GNN)</h2><div id="rca" class="muted">Тревог нет</div></div>
+    <div class="card hidden" id="ctxCard"><h2>Контекст инцидента</h2><div id="ctx"></div></div>
+    <div class="card hidden" id="pbCard"><h2>План устранения (RAG/LLM + Semantic Firewall)</h2><div id="pb"></div></div>
+    <div class="card"><h2>Журнал</h2><div class="log" id="log"></div></div>
+  </aside>
+</div>
+<div class="drawer hidden" id="drawer"></div>
+
+<script src="static/common.js"></script>
+<script>
+let topo = null, st = null, lastIncident = null, soundOn = false, openRef = null, audio = null;
+const mapEl = $("#map");
+const ACTIONS_RU = { CHECK_METRICS: "Проверить метрики", ISOLATE_NODE: "Изолировать узел", RESTART_SERVICE: "Перезапустить сервис", MIGRATE_JOB: "Мигрировать задачи",
+  NOTIFY_OPERATOR: "Оповестить дежурного", SCHEDULE_MAINTENANCE: "Запланировать обслуживание", APPLY_QOS: "Применить QoS" };
+
+$("#soundBtn").addEventListener("click", () => {
+  soundOn = !soundOn;
+  if (soundOn && !audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+  $("#soundBtn").textContent = soundOn ? "🔔 Звук вкл." : "🔕 Звук выкл.";
+});
+function beep(n = 3) {
+  if (!soundOn || !audio) return;
+  for (let i = 0; i < n; i++) {
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = 880; o.type = "square"; g.gain.value = 0.06; o.connect(g); g.connect(audio.destination);
+    const t = audio.currentTime + i * 0.35; o.start(t); o.stop(t + 0.18);
+  }
+}
+
+async function fix(sub, nodeId, comp) {
+  try {
+    const r = await api("api/fix", { sub, node_id: nodeId, component: comp || null });
+    if (r.correct) toast("Сбой устранён — это была первопричина!", "ok", 5000);
+    else if (r.right_place) toast("Подсистема верная, но сломан другой компонент — смотрите датчики", "bad", 5000);
+    else toast("Не помогло: это не первопричина", "bad", 4000);
+    if (openRef) openDrawer(openRef);
+  } catch (e) { toast(e.message, "bad"); }
+}
+
+async function openDrawer(ref) {
+  if (ref.type === "rack") return;
+  openRef = ref;
+  const d = $("#drawer");
+  d.classList.remove("hidden");
+  const target = ref.type === "switch" ? "switch" : "host";
+  if (target === "switch" && ref.id >= topo.racks.length) { d.innerHTML = `<button class="btn close" onclick="closeDrawer()">✕</button><p class="muted">Spine-коммутатор: датчики не моделируются</p>`; return; }
+  try {
+    const comps = await api(`api/components/${target}/${ref.id}`);
+    const inc = st && st.incident, scores = inc && inc.scores;
+    const canFix = st && st.status === "incident";
+    const name = comps[0]?.place || "";
+    const subs = target === "switch" ? ["switch"] : ["cpu", "ram", "hdd", "gpu"].filter((s) => comps.some((c) => c.sub === s));
+    d.innerHTML = `<button class="btn close" onclick="closeDrawer()">✕</button><h2>Узел</h2><div class="target">${esc(name)}</div>
+      <div class="kv" style="margin-bottom:10px">${subs.map((s) => `<span class="k">GNN · ${esc(topo.subsystem_labels[s])}</span><span>${scores ? (scores[s][ref.id] ?? 0).toFixed(3) : "—"}
+        ${canFix ? ` <button class="btn small" style="padding:2px 8px;margin-left:6px" onclick="fix('${s}', ${ref.id})">починить подсистему</button>` : ""}</span>`).join("")}</div>
+      <h2>Компоненты и датчики</h2>
+      ${comps.map((c) => `<div class="action"><span class="prio ${c.status === "OK" ? "p3" : "p1"}">${c.status}</span>
+        <div><b>${esc(c.label)}</b> <span class="muted small">${esc(c.model)}</span><div class="muted small">${esc(c.sensors)}</div>
+        ${canFix && c.repairable ? `<button class="btn small" style="padding:2px 8px;margin-top:4px" onclick="fix('${c.sub}', ${ref.id}, '${c.id}')">заменить / починить</button>` : ""}</div></div>`).join("")}`;
+  } catch (e) { d.innerHTML = `<button class="btn close" onclick="closeDrawer()">✕</button><p>${esc(e.message)}</p>`; }
+}
+function closeDrawer() { openRef = null; $("#drawer").classList.add("hidden"); }
+
+function render(s) {
+  const prev = st; st = s; syncClock(s);
+  const inc = s.incident, active = inc && (s.status === "incident" || s.status === "resolved");
+  const scores = active ? inc.scores : null;
+  eachTile(mapEl, (el, ty, i) => {
+    let sc = 0;
+    if (scores && ty === "host") sc = Math.max(scores.cpu[i], scores.ram[i], scores.hdd[i], scores.gpu[i]);
+    if (scores && ty === "switch") sc = scores.switch[i] || 0;
+    if (ty !== "rack") el.style.background = heat(sc);
+    el.classList.toggle("top1", !!active && s.status === "incident" && inc.top[0].target === ty && inc.top[0].node_id === i);
+  });
+  const b = $("#banner"), title = $("#bTitle"), sub = $("#bSub"), meta = $("#bMeta");
+  if (!active) {
+    b.className = "banner ok"; title.textContent = "Все системы в норме"; meta.textContent = "";
+    const m = s.monitor || {};
+    sub.textContent = m.at ? `Телеметрия обновлена ${fmtTime(m.at)} · ${m.nodes} узлов, ${m.switches} коммутаторов, ${m.jobs} задач SLURM · тревог нет` : "";
+  } else if (s.status === "incident") {
+    b.className = "banner bad"; title.textContent = `ИНЦИДЕНТ #${inc.incident_id}`;
+    sub.textContent = `Мониторинг зафиксировал аномалию · GNN: ${inc.top[0].label} (score ${inc.top[0].score.toFixed(2)})`; meta.textContent = "с момента тревоги";
+  } else {
+    b.className = "banner done"; title.textContent = `Инцидент #${inc.incident_id} устранён`;
+    sub.textContent = `Причина: ${inc.resolved.truth.label} — ${inc.resolved.truth.fault_label}`; meta.textContent = "время до ремонта";
+  }
+  if (inc && s.status === "incident" && inc.incident_id !== lastIncident) { lastIncident = inc.incident_id; beep(3); }
+
+  $("#ctxCard").classList.toggle("hidden", !active);
+  $("#pbCard").classList.toggle("hidden", !active);
+  if (!active) { $("#rca").className = "muted"; $("#rca").innerHTML = "Тревог нет"; }
+  else {
+    $("#rca").className = "";
+    $("#rca").innerHTML = inc.top.slice(0, 7).map((c, i) => `<div class="cand ${i === 0 ? "first" : ""}" onclick="openDrawer({type:'${c.target}', id:${c.node_id}})">
+      <div class="rk">${c.rank}</div><div><div class="nm">${esc(c.label)}</div><div class="muted small">${esc(c.rack)}</div>
+      <div class="bar"><i style="width:${(c.score * 100).toFixed(1)}%"></i></div>
+      <div class="chips">${Object.entries(c.key_metrics).map(([k, v]) => `<span class="chip">${esc(k)} <b>${v > 0 ? "+" : ""}${v.toFixed(1)}σ</b></span>`).join("")}</div></div>
+      <div class="mono">${c.score.toFixed(3)}</div></div>`).join("");
+    const fg = inc.fault_guess || [];
+    $("#ctx").innerHTML = `<div class="kv"><span class="k">Тип сбоя</span><span><b>${esc(fg[0]?.label || "—")}</b><div class="muted small">эвристика по метрикам; GNN определяет подсистему узла</div></span>
+      <span class="k">Задач под угрозой</span><span>~${inc.jobs_at_risk}</span><span class="k">GNN</span><span>${inc.candidate_count} кандидатов · ${inc.inference_ms} мс</span>
+      <span class="k">Попытки</span><span>${inc.attempts.length ? inc.attempts.map((a) => `${a.correct ? "✅" : "❌"} ${esc(a.label)}`).join("<br>") : "—"}</span></div>`;
+    const pb = inc.playbook;
+    $("#pb").innerHTML = !pb ? `<span class="muted">Генерация плана…</span>` : pb.error ? esc(pb.error)
+      : pb.actions.map((a, i) => `<div class="action"><span class="prio p${a.priority}">${["", "CRIT", "HIGH", "NORM"][a.priority]}</span><div><b>${i + 1}. ${esc(ACTIONS_RU[a.action_id] || a.action_id)}</b> → <span class="mono small">${esc(a.target_node)}</span></div></div>`).join("")
+        + `<p class="small muted">Firewall: <b>${esc(pb.firewall)}</b> · ${esc(pb.backend)}</p>`;
+  }
+  renderLog($("#log"), s.events);
+  if (openRef && prev && prev.version !== s.version) openDrawer(openRef);
+}
+
+setInterval(() => {
+  const el = $("#bTimer");
+  if (st && st.status === "incident" && st.incident) el.textContent = fmtDur(serverNow() - st.incident.detected_at);
+  else if (st && st.status === "resolved" && st.incident?.resolved) el.textContent = fmtDur(st.incident.resolved.elapsed_s);
+  else el.textContent = "";
+}, 250);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+
+(async () => {
+  topo = await api("api/topology");
+  renderRacks(mapEl, topo, { onClick: openDrawer });
+  pollState("engineer", render);
+})();
+</script>
+</body>
+</html>

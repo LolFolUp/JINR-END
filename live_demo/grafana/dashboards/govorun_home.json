@@ -1,0 +1,63 @@
+{
+  "uid": "govorun-home",
+  "title": "Говорун — старт",
+  "tags": [
+    "govorun"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "graphTooltip": 1,
+  "refresh": "",
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "1s",
+      "2s",
+      "5s",
+      "10s",
+      "30s"
+    ],
+    "hidden": false
+  },
+  "templating": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 20,
+      "type": "text",
+      "title": "",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 12
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "\n## «Говорун» — интерактивная демонстрация RCA\n\n| Ноутбук | Роль | Что делает |\n|---|---|---|\n| 1 | **[Оператор → открыть](/d/govorun-operator?kiosk)** | Выбирает стойку → узел → компонент (CPU, DIMM, PMEM, диск/OST, GPU, uplink…) и ломает его |\n| 2 | **[Инженер → открыть](/d/govorun-engineer)** | Видит тревогу, первопричины от GNN, датчики компонентов, план устранения и чинит |\n\nТопология: 4 стойки, 100 узлов (H04 Cascade Lake + Optane, Xeon Gold + IB, AMD EPYC + 8×A100, 8×H100, Lustre OSS/MDS, login),\n4 leaf + 2 spine, 500 задач SLURM — граф того размера, на котором обучена GATv2Hetero.\n\nСсылка `?kiosk` открывает дашборд без меню Grafana (выход — Esc).\n"
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Инженер",
+      "type": "link",
+      "url": "/d/govorun-engineer",
+      "icon": "dashboard",
+      "targetBlank": false
+    },
+    {
+      "title": "Оператор",
+      "type": "link",
+      "url": "/d/govorun-operator",
+      "icon": "bolt",
+      "targetBlank": false
+    }
+  ]
+}

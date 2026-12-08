@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«Говорун» — пульт сценария сбоя</title>
+<link rel="stylesheet" href="static/style.css">
+<style>.layout { grid-template-columns: minmax(0, 1fr) 480px; }</style>
+</head>
+<body>
+<header class="top">
+  <span class="role-tag role-op">ОПЕРАТОР</span>
+  <div>
+    <div class="title">«Говорун» — пульт сценария сбоя</div>
+    <div class="sub">Стойка → узел → компонент (CPU, DIMM, PMEM, диск, GPU, uplink…) → тип поломки → «Сломать»</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="conn" id="conn"><span class="dot"></span><span class="lbl">подключение…</span></div>
+</header>
+
+<div class="layout">
+  <div class="main">
+    <div class="banner ok" id="banner">
+      <span class="icon"></span>
+      <div><div class="big" id="bTitle">Кластер в норме</div><div class="muted small" id="bSub">Выберите узел на схеме</div></div>
+      <div class="meta"><div class="timer" id="bTimer"></div><div id="bMeta"></div></div>
+    </div>
+    <div id="map"></div>
+    <div class="classes" id="classes"></div>
+  </div>
+
+  <aside class="side">
+    <div class="card">
+      <h2 id="nodeHdr">Узел</h2>
+      <div id="node" class="muted">Кликните по узлу, коммутатору или оборудованию стойки на схеме</div>
+    </div>
+
+    <div class="card hidden" id="faultCard">
+      <h2>Поломка</h2>
+      <div class="target" id="target"></div>
+      <div id="faultBox" class="faults"></div>
+      <div id="sevBox">
+        <div class="row small muted" style="justify-content:space-between"><span>Сила сбоя</span><span id="sevLbl">средний</span></div>
+        <input type="range" id="sev" min="0.15" max="0.45" step="0.01" value="0.35">
+      </div>
+      <div style="margin-top:12px"><button class="btn-danger btn" id="breakBtn" disabled>Сломать</button></div>
+    </div>
+
+    <div class="row">
+      <button class="btn" id="randomBtn" style="flex:1">Случайная поломка</button>
+      <button class="btn" id="resetBtn" style="flex:1">Сбросить</button>
+    </div>
+
+    <div class="card">
+      <h2>Что происходит у инженера</h2>
+      <div id="engInfo" class="muted">Инцидента нет</div>
+    </div>
+    <div class="card"><h2>Журнал</h2><div class="log" id="log"></div></div>
+    <div class="card"><h2>Раунды</h2><table class="hist" id="hist"></table></div>
+  </aside>
+</div>
+
+<script src="static/common.js"></script>
+<script>
+let topo = null, st = null, selNode = null, selComp = null;
+const mapEl = $("#map");
+const busy = () => st && (st.status === "propagating" || st.status === "incident");
+
+function findNode(ref) {
+  if (ref.type === "host") for (const r of topo.racks) { const h = r.hosts.find((x) => x.idx === ref.id); if (h) return { ...ref, title: h.name, sub: h.class_title, comps: h.components }; }
+  if (ref.type === "switch") {
+    const r = topo.racks.find((x) => x.leaf.id === ref.id);
+    if (r) return { ...ref, title: r.leaf.title, sub: `Leaf-коммутатор · ${r.title}`, comps: r.leaf.components };
+    const s = topo.spines.find((x) => x.id === ref.id);
+    return { ...ref, title: s.name, sub: "Spine-коммутатор (ядро сети)", comps: s.components };
+  }
+  if (ref.type === "rack") { const r = topo.racks[ref.id]; return { ...ref, title: r.title, sub: "Инженерные системы стойки", comps: r.rack_components }; }
+}
+
+function onPick(ref) {
+  if (busy()) { toast("Инцидент уже идёт — дождитесь инженера или нажмите «Сбросить»"); return; }
+  selNode = findNode(ref);
+  selComp = ref.comp ? selNode.comps.find((c) => c.id === ref.comp) : null;
+  drawNode(); drawFaults();
+}
+
+function available(c) { return c.faults.some((f) => f.scenario); }
+
+function drawNode() {
+  eachTile(mapEl, (el, t, i) => el.classList.toggle("sel", !!selNode && selNode.type === t && selNode.id === i));
+  const box = $("#node");
+  if (!selNode) { box.className = "muted"; box.textContent = "Кликните по узлу, коммутатору или оборудованию стойки на схеме"; return; }
+  box.className = "chassis";
+  const truth = st && st.truth;
+  box.innerHTML = `<div class="target" style="margin-bottom:2px">${esc(selNode.title)}</div><div class="muted small">${esc(selNode.sub)}</div>` +
+    groupComponents(selNode.comps).map(([title, list]) => `<h3>${title}</h3><div class="comps">${list.map((c) => {
+      const small = c.kind === "dimm" || c.kind === "pmem" || c.kind === "gpu" || (c.kind === "disk" && list.length > 4);
+      const broken = truth && truth.component === c.id && ((truth.target === "host" && selNode.type === "host" && truth.target_id === selNode.id) || (truth.target === "switch" && selNode.type === "switch" && truth.target_id === selNode.id));
+      return `<div class="comp ${small ? "small" : ""} ${available(c) ? "" : "na"} ${selComp && selComp.id === c.id ? "sel" : ""} ${broken ? "broken" : ""}" data-c="${c.id}" title="${esc(c.model)}">${esc(c.label)}${small ? "" : `<span class="m">${esc(c.model)}</span>`}</div>`;
+    }).join("")}</div>`).join("");
+  box.querySelectorAll(".comp").forEach((el) => el.addEventListener("click", () => {
+    if (busy()) { toast("Инцидент уже идёт"); return; }
+    selComp = selNode.comps.find((c) => c.id === el.dataset.c); drawNode(); drawFaults();
+  }));
+}
+
+function drawFaults() {
+  const card = $("#faultCard");
+  if (!selNode || !selComp) { card.classList.add("hidden"); return; }
+  card.classList.remove("hidden");
+  $("#target").textContent = `${selNode.title} / ${selComp.label}`;
+  const first = selComp.faults.findIndex((f) => f.scenario);
+  $("#faultBox").innerHTML = selComp.faults.map((f, i) => f.scenario
+    ? `<label><input type="radio" name="fault" value="${f.id}" ${i === first ? "checked" : ""}><span>${esc(f.label)}<span class="scn">сценарий модели: ${esc(topo.scenario_labels[f.scenario])}</span></span></label>`
+    : `<label class="dis"><input type="radio" disabled><span>${esc(f.label)}<span class="why">недоступно: ${esc(f.reason)}</span></span></label>`).join("");
+  $("#breakBtn").disabled = first < 0;
+  $("#sevBox").classList.toggle("hidden", first < 0);
+}
+
+$("#sev").addEventListener("input", (e) => {
+  const v = +e.target.value;
+  $("#sevLbl").textContent = v < 0.25 ? "слабый (сложнее найти)" : v < 0.37 ? "средний" : "сильный";
+});
+
+$("#breakBtn").addEventListener("click", async () => {
+  const f = document.querySelector('input[name="fault"]:checked');
+  if (!selNode || !selComp || !f) return;
+  try {
+    await api("api/break", { target: selNode.type, target_id: selNode.id, component: selComp.id, fault_id: f.value, severity: +$("#sev").value });
+    toast("Поломка запущена — телеметрия уходит в мониторинг", "info");
+    selComp = null; drawFaults();
+  } catch (e) { toast(e.message, "bad", 5000); }
+});
+$("#randomBtn").addEventListener("click", async () => {
+  try { await api("api/random", { severity: +$("#sev").value }); selComp = null; drawFaults(); toast("Случайная поломка запущена", "info"); }
+  catch (e) { toast(e.message, "bad"); }
+});
+$("#resetBtn").addEventListener("click", async () => { await api("api/reset", {}); selComp = null; drawFaults(); });
+
+function render(s) {
+  st = s; syncClock(s);
+  const t = s.truth, inc = s.incident;
+  eachTile(mapEl, (el, ty, i) => {
+    const hit = t && ((t.target === "host" && ty === "host" && t.target_id === i) || (t.target === "switch" && ty === "switch" && t.target_id === i));
+    el.classList.toggle("broken", !!hit && s.status !== "resolved");
+    el.classList.toggle("fixedok", !!hit && s.status === "resolved");
+  });
+  if (selNode) drawNode();
+
+  const b = $("#banner"), title = $("#bTitle"), sub = $("#bSub"), meta = $("#bMeta");
+  b.className = "banner " + ({ healthy: "ok", propagating: "warn", incident: "bad", resolved: "done" }[s.status]);
+  if (s.status === "healthy") { title.textContent = "Кластер в норме"; sub.textContent = "Выберите узел на схеме"; meta.textContent = ""; }
+  if (s.status === "propagating") { title.textContent = `Сломан ${t.label}`; sub.textContent = `${t.fault_label} — инженер ещё не видит тревогу`; meta.textContent = "сбор телеметрии…"; }
+  if (s.status === "incident") { title.textContent = `Сломан ${t.label}`; sub.textContent = `${t.fault_label} · ${t.component_model} · инженер ищет причину`; meta.textContent = "с момента поломки"; }
+  if (s.status === "resolved") { title.textContent = `Инженер устранил: ${t.label}`; sub.textContent = `за ${inc.resolved.elapsed_s} с, попыток: ${inc.resolved.attempts}`; meta.textContent = "раунд завершён"; }
+
+  const ei = $("#engInfo");
+  if (!inc) ei.innerHTML = s.status === "propagating" ? "Телеметрия собирается, тревоги ещё нет…" : `<span class="muted">Инцидента нет — у инженера «Все системы в норме»</span>`;
+  else {
+    const rank = inc.truth_rank, top = inc.top[0];
+    const verdict = rank === 1 ? `<span style="color:var(--ok)">GNN нашла верно — №1</span>` : `<span style="color:var(--warn)">реальная подсистема на месте №${rank ?? "—"}</span>`;
+    ei.innerHTML = `<div class="kv">
+      <span class="k">Тревога</span><span>${fmtTime(inc.detected_at)}</span>
+      <span class="k">GNN №1</span><span>${esc(top.label)} (score ${top.score.toFixed(2)})</span>
+      <span class="k">Модель</span><span>${verdict}<div class="muted small">GNN указывает подсистему узла; конкретный компонент инженер ищет по датчикам</div></span>
+      <span class="k">Попытки</span><span>${inc.attempts.length ? inc.attempts.map((a) => `${a.correct ? "✅" : "❌"} ${esc(a.label)}`).join("<br>") : "инженер ещё не чинил"}</span>
+      <span class="k">План</span><span>${inc.playbook ? (inc.playbook.error ? "ошибка" : `${inc.playbook.actions.length} шагов · ${esc(inc.playbook.backend || "")}`) : "генерируется…"}</span>
+    </div>`;
+  }
+  renderLog($("#log"), s.events);
+  $("#hist").innerHTML = s.history.length
+    ? `<tr><th>Сломано</th><th>GNN</th><th>Попыток</th><th>Время</th></tr>` + s.history.map((h) => `<tr><td>${esc(h.label)}<div class="muted">${esc(h.fault_label)}</div></td><td>№${h.gnn_rank ?? "—"}</td><td>${h.attempts}</td><td>${h.elapsed_s} с</td></tr>`).join("")
+    : `<tr><td class="muted">Раундов пока не было</td></tr>`;
+}
+
+setInterval(() => {
+  const el = $("#bTimer");
+  if (st && st.truth && busy()) el.textContent = fmtDur(serverNow() - st.truth.started_at);
+  else if (st && st.status === "resolved" && st.incident?.resolved) el.textContent = fmtDur(st.incident.resolved.elapsed_s);
+  else el.textContent = "";
+}, 250);
+
+(async () => {
+  topo = await api("api/topology");
+  renderRacks(mapEl, topo, { onClick: onPick, showRackGear: true });
+  const seen = {};
+  for (const r of topo.racks) for (const h of r.hosts) seen[h.class] = h.class_title;
+  $("#classes").innerHTML = Object.entries(seen).map(([k, v]) => `<span><i style="background:${CLASS_COLOR[k]}"></i>${esc(v)}</span>`).join("");
+  pollState("operator", render);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2788 @@
+{
+  "uid": "govorun-engineer",
+  "title": "Говорун — инженер (мониторинг и RCA)",
+  "tags": [
+    "govorun",
+    "rca"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "graphTooltip": 1,
+  "refresh": "2s",
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "1s",
+      "2s",
+      "5s",
+      "10s",
+      "30s"
+    ],
+    "hidden": false
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "sim",
+        "type": "constant",
+        "hide": 2,
+        "query": "http://sim:8000",
+        "current": {
+          "text": "http://sim:8000",
+          "value": "http://sim:8000"
+        },
+        "label": "sim"
+      },
+      {
+        "name": "host",
+        "label": "Узел",
+        "type": "custom",
+        "query": "auto,leaf-1,leaf-2,leaf-3,leaf-4,cn-h04-001,cn-h04-002,cn-h04-003,cn-h04-004,cn-h04-005,cn-h04-006,cn-h04-007,cn-h04-008,cn-h04-009,cn-h04-010,cn-h04-011,cn-h04-012,cn-h04-013,cn-h04-014,cn-h04-015,cn-h04-016,cn-h04-017,cn-h04-018,cn-h04-019,cn-h04-020,cn-h04-021,cn-h04-022,cn-h04-023,cn-h04-024,cn-h04-025,cn-h04-026,cn-h04-027,cn-h04-028,cn-h04-029,cn-h04-030,cn-h04-031,cn-h04-032,cn-h04-033,cn-h04-034,cn-h04-035,cn-h04-036,cn-xg-001,cn-xg-002,cn-xg-003,cn-xg-004,cn-xg-005,cn-xg-006,cn-xg-007,cn-xg-008,cn-xg-009,cn-xg-010,cn-xg-011,cn-xg-012,cn-xg-013,cn-xg-014,cn-xg-015,cn-xg-016,cn-xg-017,cn-xg-018,cn-xg-019,cn-xg-020,cn-xg-021,cn-xg-022,cn-xg-023,cn-xg-024,cn-xg-025,cn-xg-026,cn-xg-027,cn-xg-028,gpu-a100-01,gpu-a100-02,gpu-a100-03,gpu-a100-04,gpu-a100-05,gpu-a100-06,gpu-a100-07,gpu-a100-08,gpu-a100-09,gpu-a100-10,gpu-a100-11,gpu-a100-12,gpu-a100-13,gpu-a100-14,gpu-a100-15,gpu-a100-16,gpu-h100-01,gpu-h100-02,gpu-h100-03,gpu-h100-04,oss-01,oss-02,oss-03,oss-04,oss-05,oss-06,oss-07,oss-08,oss-09,oss-10,oss-11,oss-12,mds-01,mds-02,login-01,login-02",
+        "current": {
+          "text": "auto",
+          "value": "auto"
+        },
+        "options": [
+          {
+            "text": "auto",
+            "value": "auto",
+            "selected": true
+          },
+          {
+            "text": "leaf-1",
+            "value": "leaf-1",
+            "selected": false
+          },
+          {
+            "text": "leaf-2",
+            "value": "leaf-2",
+            "selected": false
+          },
+          {
+            "text": "leaf-3",
+            "value": "leaf-3",
+            "selected": false
+          },
+          {
+            "text": "leaf-4",
+            "value": "leaf-4",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-001",
+            "value": "cn-h04-001",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-002",
+            "value": "cn-h04-002",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-003",
+            "value": "cn-h04-003",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-004",
+            "value": "cn-h04-004",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-005",
+            "value": "cn-h04-005",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-006",
+            "value": "cn-h04-006",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-007",
+            "value": "cn-h04-007",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-008",
+            "value": "cn-h04-008",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-009",
+            "value": "cn-h04-009",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-010",
+            "value": "cn-h04-010",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-011",
+            "value": "cn-h04-011",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-012",
+            "value": "cn-h04-012",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-013",
+            "value": "cn-h04-013",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-014",
+            "value": "cn-h04-014",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-015",
+            "value": "cn-h04-015",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-016",
+            "value": "cn-h04-016",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-017",
+            "value": "cn-h04-017",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-018",
+            "value": "cn-h04-018",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-019",
+            "value": "cn-h04-019",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-020",
+            "value": "cn-h04-020",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-021",
+            "value": "cn-h04-021",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-022",
+            "value": "cn-h04-022",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-023",
+            "value": "cn-h04-023",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-024",
+            "value": "cn-h04-024",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-025",
+            "value": "cn-h04-025",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-026",
+            "value": "cn-h04-026",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-027",
+            "value": "cn-h04-027",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-028",
+            "value": "cn-h04-028",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-029",
+            "value": "cn-h04-029",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-030",
+            "value": "cn-h04-030",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-031",
+            "value": "cn-h04-031",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-032",
+            "value": "cn-h04-032",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-033",
+            "value": "cn-h04-033",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-034",
+            "value": "cn-h04-034",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-035",
+            "value": "cn-h04-035",
+            "selected": false
+          },
+          {
+            "text": "cn-h04-036",
+            "value": "cn-h04-036",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-001",
+            "value": "cn-xg-001",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-002",
+            "value": "cn-xg-002",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-003",
+            "value": "cn-xg-003",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-004",
+            "value": "cn-xg-004",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-005",
+            "value": "cn-xg-005",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-006",
+            "value": "cn-xg-006",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-007",
+            "value": "cn-xg-007",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-008",
+            "value": "cn-xg-008",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-009",
+            "value": "cn-xg-009",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-010",
+            "value": "cn-xg-010",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-011",
+            "value": "cn-xg-011",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-012",
+            "value": "cn-xg-012",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-013",
+            "value": "cn-xg-013",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-014",
+            "value": "cn-xg-014",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-015",
+            "value": "cn-xg-015",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-016",
+            "value": "cn-xg-016",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-017",
+            "value": "cn-xg-017",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-018",
+            "value": "cn-xg-018",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-019",
+            "value": "cn-xg-019",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-020",
+            "value": "cn-xg-020",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-021",
+            "value": "cn-xg-021",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-022",
+            "value": "cn-xg-022",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-023",
+            "value": "cn-xg-023",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-024",
+            "value": "cn-xg-024",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-025",
+            "value": "cn-xg-025",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-026",
+            "value": "cn-xg-026",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-027",
+            "value": "cn-xg-027",
+            "selected": false
+          },
+          {
+            "text": "cn-xg-028",
+            "value": "cn-xg-028",
+            "selected": false
+          },
+          {
+            "text": "gpu-a100-01",
+            "value": "gpu-a100-01",
+            "selected": false
+          },
+          {
+            "text": "gpu-a100-02",
+            "value": "gpu-a100-02",
+            "selected": false
+          },
+          {
+            "text": "gpu-a100-03",
+            "value": "gpu-a100-03",
+            "selected": false
+          },
+          {
+            "text": "gpu-a100-04",
+            "value": "gpu-a100-04",
+            "selected": false
+          },
+          {
+            "text": "gpu-a100-05",
+            "value": "gpu-a100-05",
+            "selected": false
+          },
+          {
+            "text": "gpu-a100-06",
+            "value": "gpu-a100-06",
+            "selected": false
+          },
+          {
+            "text": "gpu-a100-07",
+            "value": "gpu-a100-07",
+            "selected": false
+          },
+          {
+            "text": "gpu-a100-08",
+            "value": "gpu-a100-08",
+            "selected": false
+          },
+          {
+            "text": "gpu-a100-09",
+            "value": "gpu-a100-09",
+            "selected": false
+          },
+          {
+            "text": "gpu-a100-10",
+            "value": "gpu-a100-10",
+            "selected": false
+          },
+          {
+            "text": "gpu-a100-11",
+            "value": "gpu-a100-11",
+            "selected": false
+          },
+          {
+            "text": "gpu-a100-12",
+            "value": "gpu-a100-12",
+            "selected": false
+          },
+          {
+            "text": "gpu-a100-13",
+            "value": "gpu-a100-13",
+            "selected": false
+          },
+          {
+            "text": "gpu-a100-14",
+            "value": "gpu-a100-14",
+            "selected": false
+          },
+          {
+            "text": "gpu-a100-15",
+            "value": "gpu-a100-15",
+            "selected": false
+          },
+          {
+            "text": "gpu-a100-16",
+            "value": "gpu-a100-16",
+            "selected": false
+          },
+          {
+            "text": "gpu-h100-01",
+            "value": "gpu-h100-01",
+            "selected": false
+          },
+          {
+            "text": "gpu-h100-02",
+            "value": "gpu-h100-02",
+            "selected": false
+          },
+          {
+            "text": "gpu-h100-03",
+            "value": "gpu-h100-03",
+            "selected": false
+          },
+          {
+            "text": "gpu-h100-04",
+            "value": "gpu-h100-04",
+            "selected": false
+          },
+          {
+            "text": "oss-01",
+            "value": "oss-01",
+            "selected": false
+          },
+          {
+            "text": "oss-02",
+            "value": "oss-02",
+            "selected": false
+          },
+          {
+            "text": "oss-03",
+            "value": "oss-03",
+            "selected": false
+          },
+          {
+            "text": "oss-04",
+            "value": "oss-04",
+            "selected": false
+          },
+          {
+            "text": "oss-05",
+            "value": "oss-05",
+            "selected": false
+          },
+          {
+            "text": "oss-06",
+            "value": "oss-06",
+            "selected": false
+          },
+          {
+            "text": "oss-07",
+            "value": "oss-07",
+            "selected": false
+          },
+          {
+            "text": "oss-08",
+            "value": "oss-08",
+            "selected": false
+          },
+          {
+            "text": "oss-09",
+            "value": "oss-09",
+            "selected": false
+          },
+          {
+            "text": "oss-10",
+            "value": "oss-10",
+            "selected": false
+          },
+          {
+            "text": "oss-11",
+            "value": "oss-11",
+            "selected": false
+          },
+          {
+            "text": "oss-12",
+            "value": "oss-12",
+            "selected": false
+          },
+          {
+            "text": "mds-01",
+            "value": "mds-01",
+            "selected": false
+          },
+          {
+            "text": "mds-02",
+            "value": "mds-02",
+            "selected": false
+          },
+          {
+            "text": "login-01",
+            "value": "login-01",
+            "selected": false
+          },
+          {
+            "text": "login-02",
+            "value": "login-02",
+            "selected": false
+          }
+        ],
+        "multi": false,
+        "includeAll": false
+      },
+      {
+        "name": "fix",
+        "type": "textbox",
+        "hide": 2,
+        "query": "",
+        "current": {
+          "text": "",
+          "value": ""
+        },
+        "options": [],
+        "label": "fix"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Статус",
+      "description": "",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "govorun_sim"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#2a3340",
+                "value": null
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "НОРМА": {
+                  "color": "#3fb950",
+                  "index": 0
+                },
+                "ИНЦИДЕНТ": {
+                  "color": "#f85149",
+                  "index": 1
+                },
+                "УСТРАНЁН": {
+                  "color": "#58a6ff",
+                  "index": 2
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^status$/",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "govorun_sim"
+          },
+          "type": "json",
+          "source": "url",
+          "url": "${sim}/g/summary",
+          "url_options": {
+            "method": "GET"
+          },
+          "parser": "backend",
+          "format": "table",
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "status",
+              "text": "status",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Инцидент",
+      "description": "",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "govorun_sim"
+      },
+      "gridPos": {
+        "x": 3,
+        "y": 0,
+        "w": 3,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#e6edf3",
+                "value": null
+              }
+            ]
+          },
+          "mappings": []
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^incident_id$/",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "none",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "govorun_sim"
+          },
+          "type": "json",
+          "source": "url",
+          "url": "${sim}/g/summary",
+          "url_options": {
+            "method": "GET"
+          },
+          "parser": "backend",
+          "format": "table",
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "incident_id",
+              "text": "incident_id",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Прошло",
+      "description": "",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "govorun_sim"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 2,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#e6edf3",
+                "value": null
+              }
+            ]
+          },
+          "mappings": [],
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^elapsed_s$/",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "none",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "govorun_sim"
+          },
+          "type": "json",
+          "source": "url",
+          "url": "${sim}/g/summary",
+          "url_options": {
+            "method": "GET"
+          },
+          "parser": "backend",
+          "format": "table",
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "elapsed_s",
+              "text": "elapsed_s",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Первопричина (GNN №1)",
+      "description": "Подсистема узла, которую GNN (GATv2Hetero) поставила на первое место среди всех кандидатов",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "govorun_sim"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ffa657",
+                "value": null
+              }
+            ]
+          },
+          "mappings": []
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^rc$/",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "govorun_sim"
+          },
+          "type": "json",
+          "source": "url",
+          "url": "${sim}/g/summary",
+          "url_options": {
+            "method": "GET"
+          },
+          "parser": "backend",
+          "format": "table",
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "rc",
+              "text": "rc",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Уверенность",
+      "description": "Оценка GNN для первопричины №1",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "govorun_sim"
+      },
+      "gridPos": {
+        "x": 14,
+        "y": 0,
+        "w": 3,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#8b98a8",
+                "value": null
+              },
+              {
+                "color": "#d29922",
+                "value": 0.5
+              },
+              {
+                "color": "#f85149",
+                "value": 0.9
+              }
+            ]
+          },
+          "mappings": [],
+          "unit": "percentunit",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^confidence$/",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "govorun_sim"
+          },
+          "type": "json",
+          "source": "url",
+          "url": "${sim}/g/summary",
+          "url_options": {
+            "method": "GET"
+          },
+          "parser": "backend",
+          "format": "table",
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "confidence",
+              "text": "confidence",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Тип сбоя (эвристика)",
+      "description": "GNN определяет узел, а не тип; тип — по сигнатуре метрик подсистемы-первопричины",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "govorun_sim"
+      },
+      "gridPos": {
+        "x": 17,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#e6edf3",
+                "value": null
+              }
+            ]
+          },
+          "mappings": []
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^fault$/",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "govorun_sim"
+          },
+          "type": "json",
+          "source": "url",
+          "url": "${sim}/g/summary",
+          "url_options": {
+            "method": "GET"
+          },
+          "parser": "backend",
+          "format": "table",
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "fault",
+              "text": "fault",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "Задач в риске",
+      "description": "Задачи, запущенные на узле-первопричине или за его коммутатором",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "govorun_sim"
+      },
+      "gridPos": {
+        "x": 21,
+        "y": 0,
+        "w": 3,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#e6edf3",
+                "value": null
+              }
+            ]
+          },
+          "mappings": []
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^jobs_at_risk$/",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "govorun_sim"
+          },
+          "type": "json",
+          "source": "url",
+          "url": "${sim}/g/summary",
+          "url_options": {
+            "method": "GET"
+          },
+          "parser": "backend",
+          "format": "table",
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "jobs_at_risk",
+              "text": "jobs_at_risk",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "text",
+      "title": "Карта стоек «Говоруна» — все 100 узлов (цвет — оценка GNN, клик по узлу → детализация)",
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 14,
+        "h": 13
+      },
+      "options": {
+        "mode": "html",
+        "content": "<iframe src=\"/sim/racks\" style=\"width:100%;height:100%;min-height:360px;border:0;background:transparent\" scrolling=\"no\"></iframe>",
+        "code": {
+          "language": "html",
+          "showLineNumbers": false
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "nodeGraph",
+      "title": "Сетевая топология: spine → leaf → стойки и подозреваемые узлы (кольцо — оценка GNN, клик → детализация)",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "govorun_sim"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 24,
+        "h": 11
+      },
+      "fieldConfig": {
+        "defaults": {
+          "links": [
+            {
+              "title": "Детализация узла",
+              "url": "/d/govorun-engineer?var-host=${__data.fields.id}"
+            }
+          ]
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "arc__fault"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#f85149",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "оценка GNN"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "arc__ok"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#2a3340",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "норма"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "nodes": {
+          "mainStatUnit": "",
+          "secondaryStatUnit": ""
+        }
+      },
+      "targets": [
+        {
+          "refId": "nodes",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "govorun_sim"
+          },
+          "type": "json",
+          "source": "url",
+          "url": "${sim}/g/topology/nodes",
+          "url_options": {
+            "method": "GET"
+          },
+          "parser": "backend",
+          "format": "node-graph-nodes",
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "id",
+              "text": "id",
+              "type": "string"
+            },
+            {
+              "selector": "title",
+              "text": "title",
+              "type": "string"
+            },
+            {
+              "selector": "subTitle",
+              "text": "subTitle",
+              "type": "string"
+            },
+            {
+              "selector": "mainStat",
+              "text": "mainStat",
+              "type": "string"
+            },
+            {
+              "selector": "secondaryStat",
+              "text": "secondaryStat",
+              "type": "string"
+            },
+            {
+              "selector": "arc__fault",
+              "text": "arc__fault",
+              "type": "number"
+            },
+            {
+              "selector": "arc__ok",
+              "text": "arc__ok",
+              "type": "number"
+            },
+            {
+              "selector": "detail__type",
+              "text": "detail__type",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "refId": "edges",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "govorun_sim"
+          },
+          "type": "json",
+          "source": "url",
+          "url": "${sim}/g/topology/edges",
+          "url_options": {
+            "method": "GET"
+          },
+          "parser": "backend",
+          "format": "node-graph-edges",
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "id",
+              "text": "id",
+              "type": "string"
+            },
+            {
+              "selector": "source",
+              "text": "source",
+              "type": "string"
+            },
+            {
+              "selector": "target",
+              "text": "target",
+              "type": "string"
+            },
+            {
+              "selector": "mainStat",
+              "text": "mainStat",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Первопричины — ранжирование GNN",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "govorun_sim"
+      },
+      "gridPos": {
+        "x": 14,
+        "y": 6,
+        "w": 10,
+        "h": 13
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "rank"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "#"
+              },
+              {
+                "id": "custom.width",
+                "value": 40
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "label"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Подсистема"
+              },
+              {
+                "id": "custom.width",
+                "value": 185
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Детализация узла",
+                    "url": "/d/govorun-engineer?var-host=${__data.fields.place}",
+                    "targetBlank": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "score"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Оценка"
+              },
+              {
+                "id": "custom.width",
+                "value": 100
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 1
+              },
+              {
+                "id": "decimals",
+                "value": 3
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "gauge",
+                  "mode": "basic",
+                  "valueDisplayMode": "text"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#6e7681",
+                      "value": null
+                    },
+                    {
+                      "color": "#d29922",
+                      "value": 0.3
+                    },
+                    {
+                      "color": "#f85149",
+                      "value": 0.8
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "metrics"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Аномальные метрики (σ)"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "action"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Действие"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "починить": {
+                        "color": "#3fb950",
+                        "index": 0
+                      },
+                      "проверено — не причина": {
+                        "color": "#8b98a8",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Починить подсистему",
+                    "url": "/d/govorun-engineer?var-host=${host}&var-fix=${__data.fields.sub}.${__data.fields.node_id}..${__from}&refresh=2s&${__url_time_range}",
+                    "targetBlank": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sub"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "node_id"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "place"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "rack"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sub_ru"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "govorun_sim"
+          },
+          "type": "json",
+          "source": "url",
+          "url": "${sim}/g/rca",
+          "url_options": {
+            "method": "GET"
+          },
+          "parser": "backend",
+          "format": "table",
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "rank",
+              "text": "rank",
+              "type": "number"
+            },
+            {
+              "selector": "label",
+              "text": "label",
+              "type": "string"
+            },
+            {
+              "selector": "score",
+              "text": "score",
+              "type": "number"
+            },
+            {
+              "selector": "action",
+              "text": "action",
+              "type": "string"
+            },
+            {
+              "selector": "metrics",
+              "text": "metrics",
+              "type": "string"
+            },
+            {
+              "selector": "sub",
+              "text": "sub",
+              "type": "string"
+            },
+            {
+              "selector": "node_id",
+              "text": "node_id",
+              "type": "number"
+            },
+            {
+              "selector": "place",
+              "text": "place",
+              "type": "string"
+            },
+            {
+              "selector": "rack",
+              "text": "rack",
+              "type": "string"
+            },
+            {
+              "selector": "sub_ru",
+              "text": "sub_ru",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "rank": 0,
+              "label": 1,
+              "score": 2,
+              "action": 3,
+              "metrics": 4,
+              "sub": 5,
+              "node_id": 6,
+              "place": 7,
+              "rack": 8,
+              "sub_ru": 9
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "row",
+      "title": "Детализация: $host  (auto = первопричина №1)",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 30,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 12,
+      "type": "table",
+      "title": "Узел",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "govorun_sim"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 31,
+        "w": 24,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "name"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Узел"
+              },
+              {
+                "id": "custom.width",
+                "value": 160
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "class"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Класс"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "rack"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Стойка"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "jobs"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Задач SLURM"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "gnn"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Оценки GNN по подсистемам"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "govorun_sim"
+          },
+          "type": "json",
+          "source": "url",
+          "url": "${sim}/g/node?host=${host}",
+          "url_options": {
+            "method": "GET"
+          },
+          "parser": "backend",
+          "format": "table",
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "name",
+              "text": "name",
+              "type": "string"
+            },
+            {
+              "selector": "class",
+              "text": "class",
+              "type": "string"
+            },
+            {
+              "selector": "rack",
+              "text": "rack",
+              "type": "string"
+            },
+            {
+              "selector": "jobs",
+              "text": "jobs",
+              "type": "number"
+            },
+            {
+              "selector": "gnn",
+              "text": "gnn",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "name": 0,
+              "class": 1,
+              "rack": 2,
+              "jobs": 3,
+              "gnn": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "table",
+      "title": "Компоненты узла и датчики (найдите конкретный неисправный компонент)",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "govorun_sim"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 35,
+        "w": 16,
+        "h": 13
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "component"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Компонент"
+              },
+              {
+                "id": "custom.width",
+                "value": 165
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "model"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Модель"
+              },
+              {
+                "id": "custom.width",
+                "value": 135
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "status"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Статус"
+              },
+              {
+                "id": "custom.width",
+                "value": 70
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "OK": {
+                        "color": "#1f6f3a",
+                        "index": 0
+                      },
+                      "СБОЙ": {
+                        "color": "#f85149",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sensors"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Датчики"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "action"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Действие"
+              },
+              {
+                "id": "custom.width",
+                "value": 150
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "заменить / починить": {
+                        "color": "#3fb950",
+                        "index": 0
+                      },
+                      "не диагностируется моделью": {
+                        "color": "#8b98a8",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Заменить / починить компонент",
+                    "url": "/d/govorun-engineer?var-host=${host}&var-fix=${__data.fields.sub}.${__data.fields.node_id}.${__data.fields.id}.${__from}&refresh=2s&${__url_time_range}",
+                    "targetBlank": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sub"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "node_id"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "id"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "govorun_sim"
+          },
+          "type": "json",
+          "source": "url",
+          "url": "${sim}/g/components?host=${host}",
+          "url_options": {
+            "method": "GET"
+          },
+          "parser": "backend",
+          "format": "table",
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "component",
+              "text": "component",
+              "type": "string"
+            },
+            {
+              "selector": "status",
+              "text": "status",
+              "type": "string"
+            },
+            {
+              "selector": "sensors",
+              "text": "sensors",
+              "type": "string"
+            },
+            {
+              "selector": "model",
+              "text": "model",
+              "type": "string"
+            },
+            {
+              "selector": "action",
+              "text": "action",
+              "type": "string"
+            },
+            {
+              "selector": "sub",
+              "text": "sub",
+              "type": "string"
+            },
+            {
+              "selector": "node_id",
+              "text": "node_id",
+              "type": "number"
+            },
+            {
+              "selector": "id",
+              "text": "id",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "component": 0,
+              "status": 1,
+              "sensors": 2,
+              "model": 3,
+              "action": 4,
+              "sub": 5,
+              "node_id": 6,
+              "id": 7
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "type": "timeseries",
+      "title": "Температуры и частоты",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "govorun_sim"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 35,
+        "w": 8,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": true
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CPU, °C"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "celsius"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "GPU, °C"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "celsius"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Частота CPU, ГГц"
+            },
+            "properties": [
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "govorun_sim"
+          },
+          "type": "json",
+          "source": "url",
+          "url": "${sim}/g/timeseries?host=${host}",
+          "url_options": {
+            "method": "GET"
+          },
+          "parser": "backend",
+          "format": "table",
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "time",
+              "text": "time",
+              "type": "timestamp_epoch"
+            },
+            {
+              "selector": "cpu_temp",
+              "text": "CPU, °C",
+              "type": "number"
+            },
+            {
+              "selector": "gpu_temp",
+              "text": "GPU, °C",
+              "type": "number"
+            },
+            {
+              "selector": "cpu_freq",
+              "text": "Частота CPU, ГГц",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "type": "timeseries",
+      "title": "Память, диски, сеть",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "govorun_sim"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 41,
+        "w": 8,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": true
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RAM, %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Swap, %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Заполнение диска, %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Задержка диска, мс"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Потери пакетов leaf, %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Задержка диска, мс"
+            },
+            "properties": [
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "govorun_sim"
+          },
+          "type": "json",
+          "source": "url",
+          "url": "${sim}/g/timeseries?host=${host}",
+          "url_options": {
+            "method": "GET"
+          },
+          "parser": "backend",
+          "format": "table",
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "time",
+              "text": "time",
+              "type": "timestamp_epoch"
+            },
+            {
+              "selector": "mem_used",
+              "text": "RAM, %",
+              "type": "number"
+            },
+            {
+              "selector": "swap",
+              "text": "Swap, %",
+              "type": "number"
+            },
+            {
+              "selector": "disk_usage",
+              "text": "Заполнение диска, %",
+              "type": "number"
+            },
+            {
+              "selector": "disk_lat",
+              "text": "Задержка диска, мс",
+              "type": "number"
+            },
+            {
+              "selector": "net_loss",
+              "text": "Потери пакетов leaf, %",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "type": "table",
+      "title": "План устранения (RAG/LLM + Semantic Firewall)",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "govorun_sim"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 48,
+        "w": 14,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "step"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "#"
+              },
+              {
+                "id": "custom.width",
+                "value": 40
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "action"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Действие"
+              },
+              {
+                "id": "custom.width",
+                "value": 230
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "target"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Цель"
+              },
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "params"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Параметры"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "priority"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Приоритет"
+              },
+              {
+                "id": "custom.width",
+                "value": 95
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "CRITICAL": {
+                        "color": "#f85149",
+                        "index": 0
+                      },
+                      "HIGH": {
+                        "color": "#d29922",
+                        "index": 1
+                      },
+                      "NORMAL": {
+                        "color": "#8b98a8",
+                        "index": 2
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ttr_s"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "TTR"
+              },
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "govorun_sim"
+          },
+          "type": "json",
+          "source": "url",
+          "url": "${sim}/g/playbook",
+          "url_options": {
+            "method": "GET"
+          },
+          "parser": "backend",
+          "format": "table",
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "step",
+              "text": "step",
+              "type": "number"
+            },
+            {
+              "selector": "action",
+              "text": "action",
+              "type": "string"
+            },
+            {
+              "selector": "target",
+              "text": "target",
+              "type": "string"
+            },
+            {
+              "selector": "params",
+              "text": "params",
+              "type": "string"
+            },
+            {
+              "selector": "priority",
+              "text": "priority",
+              "type": "string"
+            },
+            {
+              "selector": "ttr_s",
+              "text": "ttr_s",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "step": 0,
+              "action": 1,
+              "target": 2,
+              "params": 3,
+              "priority": 4,
+              "ttr_s": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "type": "table",
+      "title": "Журнал событий",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "govorun_sim"
+      },
+      "gridPos": {
+        "x": 14,
+        "y": 48,
+        "w": 10,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "time"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Время"
+              },
+              {
+                "id": "unit",
+                "value": "dateTimeAsLocal"
+              },
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "who"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Источник"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "text"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Событие"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "govorun_sim"
+          },
+          "type": "json",
+          "source": "url",
+          "url": "${sim}/g/events",
+          "url_options": {
+            "method": "GET"
+          },
+          "parser": "backend",
+          "format": "table",
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "time",
+              "text": "time",
+              "type": "timestamp_epoch"
+            },
+            {
+              "selector": "who",
+              "text": "who",
+              "type": "string"
+            },
+            {
+              "selector": "text",
+              "text": "text",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "time": 0,
+              "who": 1,
+              "text": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "type": "text",
+      "title": "",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 2
+      },
+      "options": {
+        "mode": "html",
+        "content": "<iframe src=\"/sim/act/frame?req=${fix:percentencode}\" style=\"width:100%;height:52px;border:0;display:block\" scrolling=\"no\"></iframe>",
+        "code": {
+          "language": "html",
+          "showLineNumbers": false
+        }
+      },
+      "transparent": true
+    }
+  ],
+  "links": [
+    {
+      "title": "Инженер",
+      "type": "link",
+      "url": "/d/govorun-engineer",
+      "icon": "dashboard",
+      "targetBlank": false
+    },
+    {
+      "title": "Оператор",
+      "type": "link",
+      "url": "/d/govorun-operator",
+      "icon": "bolt",
+      "targetBlank": false
+    }
+  ]
+}

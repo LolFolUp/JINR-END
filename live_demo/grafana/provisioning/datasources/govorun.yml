@@ -1,0 +1,10 @@
+apiVersion: 1
+
+datasources:
+  - name: Govorun-SIM
+    type: yesoreyeram-infinity-datasource
+    uid: govorun_sim
+    access: proxy
+    isDefault: true
+    editable: false
+    jsonData: {}

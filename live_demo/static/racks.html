@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<title>«Говорун» — карта стоек</title>
+<link rel="stylesheet" href="static/style.css">
+<style>
+  :root { color-scheme: dark; }
+  html, body { background: #181b1f; margin: 0; height: auto; }   /* Grafana dark panel colour */
+  body { padding: 0 2px; overflow: hidden; display: block; font-size: 12px; }
+  #map .spines { margin-bottom: 6px; }
+  #map .spines .tile.sw { height: 22px; }
+  #map .racks { gap: 8px; grid-template-columns: minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,.9fr) minmax(0,.8fr); }
+  #map .rack { padding: 6px; }
+  #map .rack-title { min-height: 0; margin-bottom: 4px; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #map .rack-gear { margin-bottom: 6px; }
+  #map .tile.sw.leaf { height: 22px; font-size: 11px; }
+  #map .hostgrid { grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 3px; }
+  #map .tile.host { height: 22px; padding-bottom: 1px; border-width: 1px; }
+  #map .tile.host::before { height: 3px; }
+  #map .tile.host .hn { font-size: 9px; }
+  .legend { margin-top: 6px; font-size: 11px; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="legend"><span>Оценка GNN (макс. по подсистемам узла):</span><span>0</span><span class="ramp"></span><span>1</span>
+  <span style="margin-left:14px">белая рамка — первопричина №1 · клик по узлу или коммутатору → детализация ниже</span></div>
+<script src="static/common.js"></script>
+<script>
+// Embedded in Grafana (same origin through nginx): a click retargets the whole dashboard to that host.
+const mapEl = $("#map");
+const names = { host: {}, switch: {} };
+
+function openInGrafana(ref) {
+  const name = names[ref.type] && names[ref.type][ref.id];
+  if (!name || ref.type === "rack") return;
+  try {
+    // Same origin through nginx: switch the dashboard variable inside Grafana's SPA, no page reload.
+    const top = window.top, u = new URL(top.location.href);
+    if (top !== window && u.pathname.startsWith("/d/")) {
+      u.searchParams.set("var-host", name);
+      top.history.pushState(top.history.state, "", u.pathname + u.search);
+      top.dispatchEvent(new PopStateEvent("popstate", { state: top.history.state }));
+      return;
+    }
+  } catch (e) { /* not embedded or different origin: fall through */ }
+  window.open(`/d/govorun-engineer?var-host=${encodeURIComponent(name)}&refresh=2s`, "_top");
+}
+
+function render(s) {
+  const inc = s.incident, active = inc && (s.status === "incident" || s.status === "resolved");
+  const scores = active ? inc.scores : null;
+  eachTile(mapEl, (el, ty, i) => {
+    let sc = 0;
+    if (scores && ty === "host") sc = Math.max(scores.cpu[i], scores.ram[i], scores.hdd[i], scores.gpu[i]);
+    if (scores && ty === "switch") sc = scores.switch[i] || 0;
+    if (ty !== "rack") el.style.background = heat(sc);
+    el.classList.toggle("top1", !!active && s.status === "incident" && inc.top[0].target === ty && inc.top[0].node_id === i);
+  });
+}
+
+(async () => {
+  const topo = await api("api/topology");
+  for (const r of topo.racks) {
+    names.switch[r.leaf.id] = r.leaf.name;
+    for (const h of r.hosts) names.host[h.idx] = h.name;
+  }
+  renderRacks(mapEl, topo, { onClick: openInGrafana });
+  pollState("engineer", render);
+})();
+</script>
+</body>
+</html>

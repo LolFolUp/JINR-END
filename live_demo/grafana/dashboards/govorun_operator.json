@@ -1,0 +1,67 @@
+{
+  "uid": "govorun-operator",
+  "title": "Говорун — оператор (сценарий сбоя)",
+  "tags": [
+    "govorun"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "graphTooltip": 1,
+  "refresh": "",
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "1s",
+      "2s",
+      "5s",
+      "10s",
+      "30s"
+    ],
+    "hidden": true
+  },
+  "templating": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 19,
+      "type": "text",
+      "title": "",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 36
+      },
+      "options": {
+        "mode": "html",
+        "content": "<iframe src=\"/sim/operator\" style=\"width:100%;height:1040px;border:0;border-radius:8px;background:#0d1117\"></iframe>",
+        "code": {
+          "language": "html",
+          "showLineNumbers": false
+        }
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Инженер",
+      "type": "link",
+      "url": "/d/govorun-engineer",
+      "icon": "dashboard",
+      "targetBlank": false
+    },
+    {
+      "title": "Оператор",
+      "type": "link",
+      "url": "/d/govorun-operator",
+      "icon": "bolt",
+      "targetBlank": false
+    }
+  ]
+}
